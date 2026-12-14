@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Date Night Invitation — La Zozzona</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(160deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    color: #fff;
+  }
+  .card {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 24px;
+    padding: 40px 32px;
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+  .logo {
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #e94560;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .subtitle {
+    font-size: 16px;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 28px;
+  }
+  .details {
+    background: rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 28px;
+    text-align: left;
+  }
+  .detail-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 15px;
+  }
+  .detail-row:last-child { margin-bottom: 0; }
+  .icon { font-size: 18px; width: 24px; text-align: center; }
+  .label { color: rgba(255,255,255,0.55); font-size: 13px; }
+  .value { font-weight: 600; }
+  .buttons {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  button {
+    flex: 1;
+    padding: 16px;
+    border: none;
+    border-radius: 14px;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  button:active { transform: scale(0.97); }
+  .yes {
+    background: #00c853;
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(0,200,83,0.4);
+  }
+  .no {
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .note {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.5;
+  }
+  .confirmed {
+    display: none;
+    font-size: 20px;
+    font-weight: 700;
+    margin-top: 20px;
+    color: #00c853;
+  }
+  .confirmed.no-answer { color: #e94560; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">Date Night</div>
+  <h1>La Zozzona</h1>
+  <p class="subtitle">Will you join me for a date (yes a date) — our 4 million dollar date?</p>
+
+  <div class="details">
+    <div class="detail-row">
+      <span class="icon">📅</span>
+      <div>
+        <div class="label">Date</div>
+        <div class="value">Friday, December 18</div>
+      </div>
+    </div>
+    <div class="detail-row">
+      <span class="icon">🕖</span>
+      <div>
+        <div class="label">Time</div>
+        <div class="value">7:15 PM</div>
+      </div>
+    </div>
+    <div class="detail-row">
+      <span class="icon">👥</span>
+      <div>
+        <div class="label">Party</div>
+        <div class="value">2 people</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="buttons" id="buttons">
+    <button class="yes" onclick="respond('yes')">Yes</button>
+    <button class="no" onclick="respond('no')">No</button>
+  </div>
+
+  <p class="note">Tap Yes or No — it will open a text message with your answer.</p>
+  <div class="confirmed" id="confirmed"></div>
+</div>
+
+<script>
+function respond(answer) {
+  const phone = "5054171827";
+  let body = "";
+  let msg = "";
+
+  if (answer === "yes") {
+    body = "Yes! I'd love to join you for our 4 million dollar date at La Zozzona on Friday Dec 18 at 7:15 PM 😊";
+    msg = "Awesome — looking forward to our date!";
+  } else {
+    body = "No, I can't make the 4 million dollar date at La Zozzona on Friday. Maybe another time?";
+    msg = "No worries — maybe next time!";
+  }
+
+  const sms = `sms:+1${phone}?body=${encodeURIComponent(body)}`;
+  window.location.href = sms;
+
+  document.getElementById("buttons").style.display = "none";
+  const confirmed = document.getElementById("confirmed");
+  confirmed.style.display = "block";
+  confirmed.textContent = msg;
+  if (answer === "no") confirmed.classList.add("no-answer");
+}
+</script>
+</body>
+</html>
